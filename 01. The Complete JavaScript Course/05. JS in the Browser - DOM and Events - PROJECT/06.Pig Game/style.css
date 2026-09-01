@@ -169,3 +169,47 @@ main {
 .hidden {
   display: none;
 }
+
+/* Mobile Version */
+
+@media all and (max-width: 760px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: fit-content;
+    margin: 10px;
+  }
+
+  .player {
+    display: flex;
+    flex: 50%;
+    padding: 0rem;
+    padding-top: 95px;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .current {
+    margin-bottom: 20px;
+  }
+
+  .btn--new {
+    display: flex;
+    margin-top: 55px;
+  }
+
+  #name--0 {
+    padding-top: 40px;
+  }
+
+  .btn--roll {
+    display: flex;
+    top: 51%;
+  }
+  .btn--hold {
+    display: flex;
+    top: 57%;
+  }
+}
