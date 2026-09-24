@@ -1,167 +1,212 @@
-// 'use strict';
+'use strict';
 
-// function calcAge(birthYear) {
-//   const age = 2037 - birthYear;
+// // function calcAge(birthYear) {
+// //   const age = 2037 - birthYear;
 
-//   function printAge() {
-//     let output = `${firstName}, you are ${age}-years old, born in ${birthYear}`;
-//     console.log(output);
+// //   function printAge() {
+// //     let output = `${firstName}, you are ${age}-years old, born in ${birthYear}`;
+// //     console.log(output);
 
-//     if (birthYear >= 1981 && birthYear <= 1996) {
-//       var millenial = true;
-//       //Creating NEW variable with sme name as outer scope's variable
-//       const firstName = 'Steven';
+// //     if (birthYear >= 1981 && birthYear <= 1996) {
+// //       var millenial = true;
+// //       //Creating NEW variable with sme name as outer scope's variable
+// //       const firstName = 'Steven';
 
-//       //Reassigning outer scope's variable
-//       output = 'NEW OUTPUT';
+// //       //Reassigning outer scope's variable
+// //       output = 'NEW OUTPUT';
 
-//       const str = `Oh, and you're a millenial, ${firstName}`;
-//       console.log(str);
+// //       const str = `Oh, and you're a millenial, ${firstName}`;
+// //       console.log(str);
 
-//       function add(a, b) {
-//         return a + b;
-//       }
-//     }
+// //       function add(a, b) {
+// //         return a + b;
+// //       }
+// //     }
 
-//     // console.log(str);
-//     console.log(millenial);
-//     // console.log(add(2, 3));
-//     console.log(output);
-//   }
+// //     // console.log(str);
+// //     console.log(millenial);
+// //     // console.log(add(2, 3));
+// //     console.log(output);
+// //   }
 
-//   printAge();
+// //   printAge();
 
-//   return age;
-// }
+// //   return age;
+// // }
 
-// const firstName = 'Jonas';
-// calcAge(1991);
-// // console.log(age);
-// // printAge();
+// // const firstName = 'Jonas';
+// // calcAge(1991);
+// // // console.log(age);
+// // // printAge();
 
-// //Variables
-// // console.log(me);
-// // console.log(job);
-// // console.log(year);
+// // //Variables
+// // // console.log(me);
+// // // console.log(job);
+// // // console.log(year);
 
-// var me = 'Jonas';
-// let job = 'teacher';
-// const year = '1991';
+// // var me = 'Jonas';
+// // let job = 'teacher';
+// // const year = '1991';
 
-// //Functions
-// console.log(addDecl(2, 3));
-// // console.log(addExpr(2, 3));
-// console.log(addArrow);
-// // console.log(addArrow(2, 3));
+// // //Functions
+// // console.log(addDecl(2, 3));
+// // // console.log(addExpr(2, 3));
+// // console.log(addArrow);
+// // // console.log(addArrow(2, 3));
 
-// function addDecl(a, b) {
-//   return a + b;
-// }
+// // function addDecl(a, b) {
+// //   return a + b;
+// // }
 
-// const addExpr = function (a, b) {
-//   return a + b;
-// };
+// // const addExpr = function (a, b) {
+// //   return a + b;
+// // };
 
-// var addArrow = (a, b) => a + b;
+// // var addArrow = (a, b) => a + b;
 
-// //Example
-// console.log(undefined);
-// if (!numProducts) deleteShoppingCart();
+// // //Example
+// // console.log(undefined);
+// // if (!numProducts) deleteShoppingCart();
 
-// var numProducts = 10;
+// // var numProducts = 10;
 
-// function deleteShoppingCart() {
-//   console.log('All products deleted!');
-// }
+// // function deleteShoppingCart() {
+// //   console.log('All products deleted!');
+// // }
 
-// var x = 1;
-// let y = 2;
-// const z = 3;
+// // var x = 1;
+// // let y = 2;
+// // const z = 3;
 
-// console.log(x === window.x);
-// console.log(y === window.y);
-// console.log(z === window.z);
+// // console.log(x === window.x);
+// // console.log(y === window.y);
+// // console.log(z === window.z);
 
-// console.log(this);
+// // console.log(this);
 
-// const calcAge2 = function (birthYear) {
-//   console.log(2037 - birthYear);
-//   console.log(this);
-// };
-// calcAge2(1991);
+// // const calcAge2 = function (birthYear) {
+// //   console.log(2037 - birthYear);
+// //   console.log(this);
+// // };
+// // calcAge2(1991);
 
-// const calcAgeArrow = birthYear => {
-//   console.log(2037 - birthYear);
-//   console.log(this);
-// };
-// calcAgeArrow(1980);
+// // const calcAgeArrow = birthYear => {
+// //   console.log(2037 - birthYear);
+// //   console.log(this);
+// // };
+// // calcAgeArrow(1980);
+
+// // const jonas = {
+// //   year: 1991,
+// //   calculationAge: function () {
+// //     console.log(this);
+// //     console.log(2037 - this.year);
+// //   },
+// // };
+// // jonas.calculationAge();
+
+// // const matilda = {
+// //   year: 2017,
+// // };
+
+// // matilda.calculationAge = jonas.calculationAge;
+// // matilda.calculationAge();
+
+// // const f = jonas.calculationAge;
+// // f();
+
+// // var firstName = 'Matilda';
 
 // const jonas = {
+//   firstName: 'Jonas',
 //   year: 1991,
 //   calculationAge: function () {
 //     console.log(this);
 //     console.log(2037 - this.year);
+
+//     //Solution 1
+//     // const self = this; //self or that
+//     // const isMillenial = function() {
+//     //   console.log(self);
+//     //   console.log(self.year >= 1981 && self.year <= 1996);
+//     //   // console.log(this.year >= 1981 && this.year <= 1996);
+//     // };
+
+//     //Solution 2
+//     const isMillenial = () => {
+//       console.log(this);
+//       console.log(this.year >= 1981 && this.year <= 1996);
+//       // console.log(this.year >= 1981 && this.year <= 1996);
+//     };
+//     isMillenial();
+//   },
+
+//   greet: () => {
+//     console.log(this);
+//     console.log(`Hey ${this.firstName}`);
 //   },
 // };
+
+// jonas.greet();
 // jonas.calculationAge();
 
-// const matilda = {
-//   year: 2017,
+// //arguments keyword
+// const addExpr = function (a, b) {
+//   console.log(arguments);
+//   return a + b;
 // };
 
-// matilda.calculationAge = jonas.calculationAge;
-// matilda.calculationAge();
+// addExpr(2, 5);
+// addExpr(2, 5, 8, 12);
 
-// const f = jonas.calculationAge;
-// f();
+// var addArrow = (a, b) => {
+//   console.log(arguments);
+//   return a + b
+// };
 
-// var firstName = 'Matilda';
+// addArrow(2, 5, 8);
 
-const jonas = {
-  firstName: 'Jonas',
-  year: 1991,
-  calculationAge: function () {
-    console.log(this);
-    console.log(2037 - this.year);
-
-    //Solution 1
-    // const self = this; //self or that
-    // const isMillenial = function() {
-    //   console.log(self);
-    //   console.log(self.year >= 1981 && self.year <= 1996);
-    //   // console.log(this.year >= 1981 && this.year <= 1996);
-    // };
-
-    //Solution 2
-    const isMillenial = () => {
-      console.log(this);
-      console.log(this.year >= 1981 && this.year <= 1996);
-      // console.log(this.year >= 1981 && this.year <= 1996);
-    };
-    isMillenial();
-  },
-
-  greet: () => {
-    console.log(this);
-    console.log(`Hey ${this.firstName}`);
-  },
+const jessica1 = {
+  firstName: 'Jessica',
+  lastName: 'Williams',
+  age: 27,
 };
 
-jonas.greet();
-jonas.calculationAge();
+function marryPerson(originalPerson, newLastName) {
+  originalPerson.lastName = newLastName;
+  return originalPerson;
+}
 
-//arguments keyword
-const addExpr = function (a, b) {
-  console.log(arguments);
-  return a + b;
+const marriedJessica = marryPerson(jessica1, 'Davis');
+
+// const marriedJessica = jessica1;
+// marriedJessica.lastName = 'Davis';
+
+console.log('Before:', jessica1);
+console.log('After:', marriedJessica);
+
+const jessica = {
+  firstName: 'Jessica',
+  lastName: 'Williams',
+  age: 27,
+  family: ['Alice', "Bob"],
 };
 
-addExpr(2, 5);
-addExpr(2, 5, 8, 12);
+//Shallow copy
+const jessicaCopy = { ...jessica };
+jessicaCopy.lastName = 'Davis';
 
-var addArrow = (a, b) => {
-  console.log(arguments);
-  return a + b
-};
+// jessicaCopy.family.push('Mary');
+// jessicaCopy.family.push('John');
 
-addArrow(2, 5, 8);
+// console.log('Before:', jessica);
+// console.log('After:', jessicaCopy);
+
+//Deep copy/clone
+const jessicaClone = structuredClone(jessica);
+
+jessicaClone.family.push('Mary');
+jessicaClone.family.push('John');
+
+console.log('Original:', jessica);
+console.log('Clone:', jessicaClone);
