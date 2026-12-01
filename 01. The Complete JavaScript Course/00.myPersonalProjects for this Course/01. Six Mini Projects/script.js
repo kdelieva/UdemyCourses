@@ -19,12 +19,12 @@ function calcTip() {
 
   tipSum.textContent = `${tipAmount.toFixed(2)} eur`;
   billTotal.textContent = `${totalSum.toFixed(2)} eur`;
-  tipInside.textContent = `${tipAmount.toFixed(2)} eur`;
+  tipInside.textContent = `${btnValue}%`;
   sumPerPerson.textContent = `${personBill.toFixed(2)} eur`;
   
 }
 
-tipInside.textContent = `${Number(bill.value).toFixed(2)} eur`;
+tipInside.textContent = `0%`;
 
 bill.addEventListener("input", function () {
   if (Number(bill.value) < 0) {
