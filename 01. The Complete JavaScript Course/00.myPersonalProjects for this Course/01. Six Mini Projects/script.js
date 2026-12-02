@@ -1,51 +1,75 @@
-"use strict";
-
 const bill = document.querySelector(".bill");
-let totalPrice = document.querySelector(".bill-total");
-let people = document.querySelector("#people-number");
-let pricePerPerson = document.querySelector(".per-person");
+const tipPercent = document.querySelectorAll(".tip-percent");
+const peopleNumber = document.querySelector("#people-number");
+const tipInside = document.querySelector(".tip-inside");
+const tipSum = document.querySelector(".tip-sum");
+const billTotal = document.querySelector(".bill-total");
+const sumPerPerson = document.querySelector(".per-person");
+const resetBtn = document.querySelector('.reset-btn');
+const btnTwo = document.querySelector("#btn-two");
 
-let percent = document.querySelectorAll("button");
-let tipSum = document.querySelector(".tip-sum");
+let newBill = 0;
+let newPeopleNumber = 1;
+let btnValue = Number(document.querySelector(".selected").value);
 
-let perPerson = 0;
-let tip = 0;
+function calcTip() {
+  const tipAmount = newBill * (btnValue / 100);
+  const totalSum = newBill + tipAmount;
+  const personBill = totalSum / newPeopleNumber;
 
-for (let i = 0; i < percent.length; i++) {
-    
-    percent[i].onclick = function(event) {
-      let clickedValue = event.target.value;
-      let calculatedTip = (Number(bill.value) * (Number(clickedValue)) / 100);
-      
-      tipSum.textContent = `${calculatedTip.toFixed(2)} eur`;
-
-      let totalSum = 0;
-      totalSum = (Number(bill.value) + calculatedTip);
-      totalPrice.textContent = `${totalSum.toFixed(2)} eur`;
-
-      let peopleNum = Number(people.value);
-      
-
-      if(!peopleNum) {
-          pricePerPerson.textContent = `${totalSum.toFixed(2)} eur`;
-      }else {
-        pricePerPerson.textContent = `${(totalSum / peopleNum).toFixed(2)} eur`;
-      }
-      
-      let isContains = percent[i].classList.contains('selected');
-
-        for(let j = 0; j < percent.length; j++) {
-          percent[j].classList.remove('selected');
-        }
-          
-          if(!isContains) {
-            let clickedBtn = event.target;
-            clickedBtn.classList.add('selected');
-          }else {
-          for(let j = 0; j < percent.length; j++) {
-            percent[j].classList.remove('selected');
-          }
-        }  
-    };
-    
+  tipSum.textContent = `${tipAmount.toFixed(2)} eur`;
+  billTotal.textContent = `${totalSum.toFixed(2)} eur`;
+  tipInside.textContent = `${btnValue}%`;
+  sumPerPerson.textContent = `${personBill.toFixed(2)} eur`;
+  
 }
+
+tipInside.textContent = `0%`;
+
+bill.addEventListener("input", function () {
+  if (Number(bill.value) < 0) {
+    bill.value = "";
+  }
+  newBill = Math.max(0, Number(bill.value))
+ 
+  calcTip();
+});
+
+peopleNumber.addEventListener("input", function () {
+  if (Number(peopleNumber.value) < 1 && peopleNumber.value !== "") {
+    peopleNumber.value = 1;
+  }
+  newPeopleNumber =  Math.max(1, Number(peopleNumber.value));
+  calcTip();
+});
+
+tipPercent.forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    tipPercent.forEach(function (removeSelected) {
+      removeSelected.classList.remove("selected");
+    });
+
+    btn.classList.add("selected");
+
+    btnValue = Number(btn.value);
+
+    calcTip();
+
+  });
+});
+
+resetBtn.addEventListener('click', function() {
+  bill.value = "";
+  peopleNumber.value = ""
+  newBill = 0;
+  newPeopleNumber = 1;
+  
+  tipPercent.forEach(function (removeSelected) {
+      removeSelected.classList.remove("selected");
+    });
+
+    btnValue = Number(btnTwo.value);
+    btnTwo.classList.add("selected");
+  
+    calcTip();
+})

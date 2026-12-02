@@ -326,6 +326,29 @@ hr {
   background-clip: text;
   font-size: 20px;
 }
+
+.resetBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.reset-btn {
+  margin-top: 20px;
+  background-color: #b54ee1;
+  color: #ffffff;
+  padding: 10px 30px;
+  border-radius: 20px;
+  border: none;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.reset-btn:hover {
+  background-color: #8c40ac;
+  cursor: pointer;
+}
 /* Single-Page Design END */
 
 /* Mobile VERSION */
